@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:non_uniform_border/non_uniform_border.dart';
 import 'package:tapped_toolkit/src/after_first_build/on_next_frame_extension.dart';
 
 class CustomDropDown<T> extends StatefulWidget {
@@ -245,54 +244,60 @@ class CustomDropDownState<T> extends State<CustomDropDown<T>>
 
     final borderSide = BorderSide(color: widget.borderColor);
     final radius = Radius.circular(widget.cornerRadius);
+    final borderRadius = BorderRadius.only(
+      bottomLeft: radius,
+      bottomRight: radius,
+    );
 
     return Material(
       clipBehavior: Clip.hardEdge,
-      shape: NonUniformBorder(
-        borderRadius: BorderRadius.only(
-          bottomLeft: radius,
-          bottomRight: radius,
+      shape: RoundedRectangleBorder(borderRadius: borderRadius),
+      child: DecoratedBox(
+        position: DecorationPosition.foreground,
+        decoration: BoxDecoration(
+          border: Border(
+            left: borderSide,
+            right: borderSide,
+            bottom: borderSide,
+          ),
+          borderRadius: borderRadius,
         ),
-        topWidth: 0,
-        color: borderSide.color,
-        bottomWidth: borderSide.width,
-        leftWidth: borderSide.width,
-        rightWidth: borderSide.width,
-      ),
-      child: ListView(
-        padding: EdgeInsets.zero,
-        shrinkWrap: true,
-        physics: shouldScroll
-            ? const ClampingScrollPhysics()
-            : const NeverScrollableScrollPhysics(),
-        children: [
-          for (int i = 0; i < widget.items.length; i++) ...[
-            _buildItem(
-              onTap: () {
-                _toggleDropdown();
+        child: ListView(
+          padding: EdgeInsets.zero,
+          shrinkWrap: true,
+          physics: shouldScroll
+              ? const ClampingScrollPhysics()
+              : const NeverScrollableScrollPhysics(),
+          children: [
+            for (int i = 0; i < widget.items.length; i++) ...[
+              _buildItem(
+                onTap: () {
+                  _toggleDropdown();
 
-                final selectedValue = widget.items[i].value;
+                  final selectedValue = widget.items[i].value;
 
-                widget.onChanged(selectedValue as T);
-              },
-              border: Border(
-                top: i > 0 || widget.items.length == 1
-                    ? borderSide
-                    : BorderSide.none,
-                left: borderSide,
-                right: borderSide,
-                bottom:
-                    i == widget.items.length - 1 ? borderSide : BorderSide.none,
+                  widget.onChanged(selectedValue as T);
+                },
+                border: Border(
+                  top: i > 0 || widget.items.length == 1
+                      ? borderSide
+                      : BorderSide.none,
+                  left: borderSide,
+                  right: borderSide,
+                  bottom: i == widget.items.length - 1
+                      ? borderSide
+                      : BorderSide.none,
+                ),
+                borderRadius: i == widget.items.length - 1
+                    ? BorderRadius.vertical(
+                        bottom: radius,
+                      )
+                    : null,
+                item: widget.items[i],
               ),
-              borderRadius: i == widget.items.length - 1
-                  ? BorderRadius.vertical(
-                      bottom: radius,
-                    )
-                  : null,
-              item: widget.items[i],
-            ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
