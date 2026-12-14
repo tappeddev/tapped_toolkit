@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tapped_toolkit/src/text_field/base_text_field.dart';
 
@@ -36,10 +36,7 @@ void main() {
 class _TestScreen extends StatefulWidget {
   final String initialTextFieldText;
 
-  const _TestScreen({
-    super.key,
-    this.initialTextFieldText = "",
-  });
+  const _TestScreen({super.key, this.initialTextFieldText = ""});
 
   @override
   State<_TestScreen> createState() => _ScreenState();

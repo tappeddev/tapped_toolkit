@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 
 extension OnNextFrameExtension<T extends StatefulWidget> on State<T> {
   Future<void> onNextFrame(FutureOr<void> Function() method) {

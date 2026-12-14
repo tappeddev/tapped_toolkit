@@ -1,4 +1,4 @@
-library tapped_toolkit;
+library;
 
 export 'src/after_first_build/after_first_build_mixin.dart';
 export 'src/after_first_build/on_next_frame_extension.dart';
