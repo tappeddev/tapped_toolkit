@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:tapped_toolkit/src/after_first_build/after_first_build_mixin.dart';
 import 'package:tapped_toolkit/src/after_first_build/on_next_frame_extension.dart';
@@ -154,8 +154,10 @@ class BaseTextFieldState extends State<BaseTextField>
         // FROM: https://stackoverflow.com/questions/56851701/how-to-set-cursor-position-at-the-end-of-the-value-in-flutter-in-textfield
         final selection = TextSelection.collapsed(offset: text.length);
 
-        _textEditingController.value = _textEditingController.value
-            .copyWith(text: text, selection: selection);
+        _textEditingController.value = _textEditingController.value.copyWith(
+          text: text,
+          selection: selection,
+        );
       });
     } else {
       _textEditingController = TextEditingController();
@@ -198,8 +200,9 @@ class BaseTextFieldState extends State<BaseTextField>
       cursorOpacityAnimates: widget.cursorOpacityAnimates,
       expands: widget.expands,
       onTap: widget.onTap,
-      maxLengthEnforcement:
-          widget.maxLength != null ? MaxLengthEnforcement.enforced : null,
+      maxLengthEnforcement: widget.maxLength != null
+          ? MaxLengthEnforcement.enforced
+          : null,
       validator: (value) {
         final validationValue = widget.validator?.call(value);
 

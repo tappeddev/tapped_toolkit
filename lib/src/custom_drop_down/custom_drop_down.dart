@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tapped_toolkit/src/after_first_build/on_next_frame_extension.dart';
 
 class CustomDropDown<T> extends StatefulWidget {
@@ -14,7 +14,8 @@ class CustomDropDown<T> extends StatefulWidget {
     BuildContext context,
     Animation<double> animation,
     FormFieldState<T> formField,
-  ) buildButton;
+  )
+  buildButton;
 
   /// Called when the user selected an item.
   final void Function(T) onChanged;
@@ -85,8 +86,9 @@ class CustomDropDownState<T> extends State<CustomDropDown<T>>
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    final effectiveDecoration =
-        const InputDecoration().applyDefaults(theme.inputDecorationTheme);
+    final effectiveDecoration = const InputDecoration().applyDefaults(
+      theme.inputDecorationTheme,
+    );
 
     return FormField<T>(
       key: _formFieldKey,
@@ -131,10 +133,12 @@ class CustomDropDownState<T> extends State<CustomDropDown<T>>
                 alignment: Alignment.centerLeft,
                 child: Text(
                   state.errorText ?? "",
-                  style: widget.errorStyle ??
+                  style:
+                      widget.errorStyle ??
                       effectiveDecoration.errorStyle ??
-                      theme.textTheme.bodySmall!
-                          .copyWith(color: theme.colorScheme.error),
+                      theme.textTheme.bodySmall!.copyWith(
+                        color: theme.colorScheme.error,
+                      ),
                 ),
               ),
           ],
@@ -166,10 +170,7 @@ class CustomDropDownState<T> extends State<CustomDropDown<T>>
         child: InkWell(
           borderRadius: borderRadius,
           onTap: onTap,
-          child: DefaultTextStyle(
-            style: widget.textStyle,
-            child: item.child,
-          ),
+          child: DefaultTextStyle(style: widget.textStyle, child: item.child),
         ),
       ),
     );
@@ -213,7 +214,7 @@ class CustomDropDownState<T> extends State<CustomDropDown<T>>
                     link: _layerLink,
                     showWhenUnlinked: false,
                     child: SizeTransition(
-                      axisAlignment: 1,
+                      alignment: AlignmentDirectional.bottomStart,
                       sizeFactor: expandAnimation,
                       child: ConstrainedBox(
                         constraints: BoxConstraints(
@@ -289,9 +290,7 @@ class CustomDropDownState<T> extends State<CustomDropDown<T>>
                       : BorderSide.none,
                 ),
                 borderRadius: i == widget.items.length - 1
-                    ? BorderRadius.vertical(
-                        bottom: radius,
-                      )
+                    ? BorderRadius.vertical(bottom: radius)
                     : null,
                 item: widget.items[i],
               ),
